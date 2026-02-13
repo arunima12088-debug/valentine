@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nimu ❤️ Yadu</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        h1 { margin-top: 60px; }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 20px;
+            transition: 0.3s;
+        }
+
+        .yes { background-color: #ff1744; color: white; }
+        .yes:hover { transform: scale(1.1); }
+
+        .no {
+            background-color: white;
+            color: #ff1744;
+            position: absolute;
+        }
+
+        #message {
+            font-size: 26px;
+            display: none;
+            margin-top: 20px;
+        }
+
+        #loveLetter {
+            width: 80%;
+            margin: 30px auto;
+            font-size: 20px;
+            min-height: 80px;
+        }
+
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        #photoPopup {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            animation: pop 0.5s ease;
+        }
+
+        #photoPopup img {
+            width: 300px;
+            border-radius: 15px;
+        }
+
+        #closeBtn {
+            margin-top: 10px;
+            padding: 8px 15px;
+            border: none;
+            background: #ff1744;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Hey Yadu ❤️</h1>
+<p>From Sunbeam days to forever 🥺</p>
+<h2>Will you be my Valentine? 💍💖</h2>
+
+<button class="btn yes" onclick="celebrate()">YES NIMU 😍</button>
+<button class="btn no" id="noBtn" onmouseover="moveButton()">NO 😜</button>
+
+<div id="message">YAYYYY 💞 Nimu loves Yadu foreverrrr 💕</div>
+<div id="loveLetter"></div>
+
+<div id="overlay">
+    <div id="photoPopup">
+        <img src="us.jpg">
+        <br>
+        <button id="closeBtn" onclick="closePopup()">Close ❤️</button>
+    </div>
+</div>
+
+<!-- Royalty Free Romantic Instrumental -->
+<audio id="bgMusic" autoplay loop muted>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b9f1b.mp3?filename=romantic-piano-ambient-110624.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+    // Unmute on first click anywhere
+    document.body.addEventListener("click", function() {
+        var music = document.getElementById("bgMusic");
+        music.muted = false;
+        music.play();
+    }, { once: true });
+
+    function moveButton() {
+        var btn = document.getElementById("noBtn");
+        btn.style.top = Math.random() * window.innerHeight + "px";
+        btn.style.left = Math.random() * window.innerWidth + "px";
+    }
+
+    function celebrate() {
+        document.getElementById("message").style.display = "block";
+        document.getElementById("overlay").style.display = "flex";
+        startTyping();
+        launchFireworks();
+    }
+
+    function closePopup() {
+        document.getElementById("overlay").style.display = "none";
+    }
+
+    // Typing animation
+    var text = "Yadu, these 8 years with you have been the most beautiful journey of my life. You are my safe place, my best friend, my forever. I don't just want you as my Valentine... I want you in every lifetime. ❤️";
+    var i = 0;
+
+    function startTyping() {
+        document.getElementById("loveLetter").innerHTML = "";
+        i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("loveLetter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+        typeWriter();
+    }
+
+    // Fireworks
+    var canvas = document.getElementById("fireworks");
+    var ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function launchFireworks() {
+        for (let i = 0; i < 150; i++) {
+            setTimeout(() => {
+                ctx.beginPath();
+                ctx.arc(Math.random() * canvas.width,
+                        Math.random() * canvas.height,
+                        Math.random() * 5 + 2,
+                        0, Math.PI * 2);
+                ctx.fillStyle = "hsl(" + Math.random() * 360 + ",100%,50%)";
+                ctx.fill();
+            }, i * 15);
+        }
+    }
+
+</script>
+
+</body>
+</html>
